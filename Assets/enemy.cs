@@ -42,7 +42,6 @@ public class enemy : MonoBehaviour
         player = GameObject.Find("player");
         if (player != null) target1 = player.transform;
         
-        // Ensure type 4 is possible
         type = (int)Random.Range(1f, 5.0f); 
         boja = (int)Random.Range(1f, 5.9f);
         
@@ -141,10 +140,8 @@ public class enemy : MonoBehaviour
         if (flameObject == null) return;
         if (!flameObject.activeSelf) flameObject.SetActive(true);
 
-        // 1. Position: Move the flame to orbit the enemy
         flameObject.transform.position = transform.position + (diff.normalized * flameOrbitDistance);
 
-        // 2. Rotation: Calculate angle and add the offset
         float angle = Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg;
         flameObject.transform.rotation = Quaternion.Euler(0, 0, angle + flameRotationOffset);
     }
